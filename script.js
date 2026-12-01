@@ -1,7 +1,27 @@
 const library = document.querySelector('.library')
 const books = document.querySelector('.books')
 const bookCount = document.querySelector('#bookCount')
+const themeToggle = document.querySelector('#themeToggle')
 const myLibrary = []
+
+const updateThemeControl = theme => {
+  const isDark = theme === 'dark'
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode')
+  themeToggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode')
+  themeToggle.querySelector('.themeIcon').textContent = isDark ? '☀' : '☾'
+}
+
+const savedTheme = localStorage.getItem('theme')
+const initialTheme = savedTheme === 'dark' ? 'dark' : 'light'
+document.documentElement.dataset.theme = initialTheme
+updateThemeControl(initialTheme)
+
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  document.documentElement.dataset.theme = theme
+  localStorage.setItem('theme', theme)
+  updateThemeControl(theme)
+})
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
