@@ -264,12 +264,12 @@ select {
 }
 
 :root[data-theme="dark"] body {
-  background-color: #0E0E10;
+  background-color: #212125;
   color: #f5f5f5;
 }
 
 :root[data-theme="dark"] .book:not(.read):not(.notRead):not(.reading) {
-  background-color: #18181b;
+  background-color: #212125;
   border-color: #3f3f46;
   box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.35);
 }
@@ -277,7 +277,24 @@ select {
 :root[data-theme="dark"] .read,
 :root[data-theme="dark"] .notRead,
 :root[data-theme="dark"] .reading {
-  background-color: #18181b;
+  background-color: #212125;
+  border-right-color: #3f3f46;
+  border-top-color: #3f3f46;
+  border-bottom-color: #3f3f46;
+  box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .read:hover {
+  border: 1px solid green;
+  border-left: 8px solid green;
+}
+:root[data-theme="dark"] .notRead:hover {
+  border: 1px solid red;
+  border-left: 8px solid red;
+}
+:root[data-theme="dark"] .reading:hover {
+  border: 1px solid goldenrod;
+  border-left: 8px solid goldenrod;
 }
 
 :root[data-theme="dark"] .bookForm input,
@@ -286,7 +303,7 @@ select {
 :root[data-theme="dark"] #saveBtn,
 :root[data-theme="dark"] #bookBtn,
 :root[data-theme="dark"] #themeToggle {
-  background-color: #18181b;
+  background-color: #212125;
   color: #f5f5f5;
   border-color: #3f3f46;
 }
